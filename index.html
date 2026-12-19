@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My AI Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>✨ My AI Studio</h1>
+    <p>Create videos, make voiceovers, and edit clips in one place.</p>
+  </header>
+  <main class="wrap">
+    <nav class="tabs" aria-label="Studio tools">
+      <button class="tab active" data-tab="generate">AI Video</button>
+      <button class="tab" data-tab="voice">AI Voiceover</button>
+      <button class="tab" data-tab="edit">Video Editing</button>
+    </nav>
+
+    <section id="generate" class="panel active">
+      <h2>Generate an AI video</h2>
+      <p class="hint">Describe the scene you want. Video generation requires a compatible Replicate model configured on the server.</p>
+      <label for="prompt">Video prompt</label>
+      <textarea id="prompt" placeholder="A cinematic documentary shot of glowing blue ocean waves under a starry sky..."></textarea>
+      <label for="ratio">Aspect ratio</label>
+      <select id="ratio"><option>9:16</option><option>16:9</option><option>1:1</option></select>
+      <button id="generateBtn">Generate video</button>
+      <div id="genResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="voice" class="panel">
+      <h2>Create an AI voiceover</h2>
+      <label for="script">Your script</label>
+      <textarea id="script" placeholder="Paste your narration here..."></textarea>
+      <label for="lang">Language</label>
+      <select id="lang">
+        <option value="en">English</option><option value="en-in">English (India)</option>
+        <option value="ta">Tamil</option><option value="hi">Hindi</option>
+        <option value="es">Spanish</option><option value="fr">French</option>
+      </select>
+      <button id="voiceBtn">Create voiceover</button>
+      <div id="voiceResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="edit" class="panel">
+      <h2>Simple video editing</h2>
+      <p class="hint">Trim one clip or merge multiple compatible clips. FFmpeg is required on the server.</p>
+      <label for="trimFile">Video to trim</label>
+      <input type="file" id="trimFile" accept="video/*">
+      <label for="start">Start time (seconds)</label>
+      <input type="number" id="start" value="0" min="0" step="0.1">
+      <label for="duration">Duration (seconds)</label>
+      <input type="number" id="duration" value="10" min="0.1" step="0.1">
+      <button id="trimBtn">Trim video</button>
+      <hr>
+      <label for="mergeFiles">Merge video clips (select 2 or more)</label>
+      <input type="file" id="mergeFiles" accept="video/*" multiple>
+      <button id="mergeBtn">Merge clips</button>
+      <div id="editResult" class="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
